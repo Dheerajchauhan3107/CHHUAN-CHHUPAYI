@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#193a32">
+    <meta name="description" content="A multiplayer 3D village hide-and-seek game by DC Developers.">
+    <title>CHHUAN CHHUPAYI | DC DEVELOPERS</title>
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="3D village game"></canvas>
+    <div class="screen-shade"></div>
+    <main class="interface">
+      <header class="brand-lockup" aria-label="Chhuan Chhupayi by DC Developers">
+        <div class="brand-mark">CC</div>
+        <div>
+          <div class="brand-title">CHHUAN <span>CHHUPAYI</span></div>
+          <div class="brand-subtitle">BY DC DEVELOPERS <i></i> LEARN · BUILD · SECURE</div>
+        </div>
+      </header>
+
+      <section id="menu-screen" class="screen-panel menu-panel">
+        <div class="eyebrow"><span class="live-dot"></span> A VILLAGE GAME FOR EVERYONE</div>
+        <h1>Ready or not,<br><em>here we come.</em></h1>
+        <p class="panel-copy">Gather your friends for a lively game of hide-and-seek in a village full of secret corners.</p>
+        <label class="field-label" for="player-name">YOUR NAME</label>
+        <input id="player-name" class="text-field" maxlength="18" autocomplete="nickname" placeholder="Village nickname" value="Player">
+        <label class="field-label" for="character-color">CHOOSE YOUR OUTFIT</label>
+        <select id="character-color" class="text-field">
+          <option value="#ff6464">Gulabi red</option>
+          <option value="#64a5ff">Monsoon blue</option>
+          <option value="#ffcf64">Marigold</option>
+          <option value="#bd83ff">Jamun purple</option>
+          <option value="#64e5a2">Neem green</option>
+          <option value="#ff87c7">Lotus pink</option>
+          <option value="#70e0e0">River teal</option>
+          <option value="#f3f3f3">Moonlight</option>
+        </select>
+        <div class="menu-actions">
+          <button id="create-room" class="button button-primary">Create a room <span>↗</span></button>
+          <div class="join-row">
+            <input id="room-code-input" class="text-field code-field" maxlength="5" autocomplete="off" placeholder="ROOM CODE">
+            <button id="join-room" class="button button-secondary">Join</button>
+          </div>
+        </div>
+        <div class="menu-foot"><span>2–8 PLAYERS</span><span>NO DOWNLOAD NEEDED</span></div>
+      </section>
+
+      <section id="lobby-screen" class="screen-panel lobby-panel is-hidden">
+        <div class="lobby-heading">
+          <div>
+            <div class="eyebrow">YOUR VILLAGE IS READY</div>
+            <h2>Waiting room</h2>
+          </div>
+          <div class="room-code-wrap"><span>ROOM CODE</span><button id="copy-code" class="room-code">----- ⧉</button></div>
+        </div>
+        <p id="lobby-message" class="panel-copy">Invite friends with your room code. The game begins when everyone is ready.</p>
+        <div class="roster-head"><span>PLAYERS</span><span id="lobby-count">0 / 8</span></div>
+        <ul id="lobby-roster" class="roster"></ul>
+        <div class="lobby-actions">
+          <button id="ready-button" class="button button-secondary">I'm ready</button>
+          <button id="start-button" class="button button-primary" disabled>Start game <span>↗</span></button>
+        </div>
+        <button id="leave-room" class="text-button">Leave room</button>
+      </section>
+
+      <section id="game-hud" class="game-hud is-hidden" aria-live="polite">
+        <div class="hud-card hud-phase">
+          <span id="role-label" class="role-pill">HIDER</span>
+          <div id="phase-label" class="phase-label">Hide before they count</div>
+        </div>
+        <div class="hud-card hud-clock">
+          <span class="clock-kicker">TIME LEFT</span>
+          <strong id="timer-label">00:30</strong>
+        </div>
+        <div class="hud-card hud-roster">
+          <div class="roster-head"><span>VILLAGERS</span><span id="game-count">0 / 8</span></div>
+          <ul id="game-roster" class="roster compact-roster"></ul>
+        </div>
+        <button id="pause-button" class="icon-button" aria-label="Pause game">Ⅱ</button>
+        <div id="action-hint" class="action-hint">WASD move <b>·</b> mouse look <b>·</b> E hide / enter</div>
+      </section>
+
+      <section id="pause-screen" class="screen-panel modal-panel is-hidden">
+        <div class="eyebrow">TAKE A BREATHER</div>
+        <h2>Game paused</h2>
+        <p class="panel-copy">The round keeps moving for everyone else.</p>
+        <button id="resume-game" class="button button-primary">Back to the village</button>
+        <button id="open-settings" class="button button-secondary">Settings</button>
+        <button id="pause-leave" class="text-button">Leave room</button>
+      </section>
+
+      <section id="settings-screen" class="screen-panel modal-panel is-hidden">
+        <div class="eyebrow">MAKE YOURSELF AT HOME</div>
+        <h2>Settings</h2>
+        <label class="setting-row" for="sensitivity"><span>Camera sensitivity</span><input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+        <label class="setting-row" for="shadows"><span>Village shadows</span><input id="shadows" type="checkbox" checked></label>
+        <label class="setting-row" for="sound"><span>Ambient sounds</span><input id="sound" type="checkbox"></label>
+        <button id="settings-done" class="button button-primary">Done</button>
+      </section>
+
+      <section id="results-screen" class="screen-panel modal-panel is-hidden">
+        <div class="eyebrow">ROUND <span id="result-round">1</span> COMPLETE</div>
+        <h2 id="result-title">The hiders win!</h2>
+        <p id="result-copy" class="panel-copy">The village kept its secrets this time.</p>
+        <ul id="results-roster" class="roster result-roster"></ul>
+        <button id="restart-game" class="button button-primary">Play another round <span>↗</span></button>
+        <button id="results-leave" class="text-button">Leave room</button>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="mobile-controls" class="mobile-controls is-hidden">
+        <div id="touch-stick" class="touch-stick" aria-label="Movement joystick"><span></span></div>
+        <div class="mobile-actions">
+          <button id="mobile-hide" class="mobile-action">HIDE<br><small>E</small></button>
+          <button id="mobile-tag" class="mobile-action tag-action">TAG<br><small>G</small></button>
+          <button id="mobile-jump" class="mobile-action jump-action">JUMP<br><small>↑</small></button>
+        </div>
+      </div>
+      <footer class="connection-label"><span id="connection-dot" class="connection-dot"></span><span id="connection-label">CONNECTING TO VILLAGE</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

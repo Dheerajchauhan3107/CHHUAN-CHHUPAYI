@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chhuan-chhupayi
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
+      - key: HIDE_SECONDS
+        value: "30"
+      - key: SEEK_SECONDS
+        value: "180"
